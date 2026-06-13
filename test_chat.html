@@ -1,0 +1,21 @@
+let msg = document.getElementById("msg").value;
+  let receiver = prompt("Send to:");
+
+  socket.send(receiver + "|" + msg);
+  document.getElementById("msg").value = "";
+}
+
+socket.onmessage = (event) => {
+  let div = document.createElement("div");
+  div.className = "msg";
+
+  let [sender, message] = event.data.split("|");
+
+  div.innerHTML = "<b>"+sender+"</b><br>"+message;
+
+  document.getElementById("chat").appendChild(div);
+};
+</script>
+
+</body>
+</html>
